@@ -81,9 +81,9 @@ export default function App() {
       : getDateKey(completedAt)
 
     setStoredDailyStats((current) => addStudyCompletion(current, completionDate, minutes))
-    addRecord(completionDate, '??과목', minutes)
+    addRecord(completionDate, selectedSubject, minutes)
     setDateKey(getDateKey())
-  }, [setStoredDailyStats, addRecord])
+  }, [setStoredDailyStats, addRecord, selectedSubject])
 
   const playCompletionSound = useCallback(() => {
     if (!soundEnabled) return
