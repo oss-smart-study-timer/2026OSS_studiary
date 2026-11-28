@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import SelectSubject from './components/SelectSubject'
 import Header from './components/Header'
 import KeyboardHelp from './components/KeyboardHelp'
 import SessionProgress from './components/SessionProgress'
@@ -45,7 +46,12 @@ export default function App() {
     STORAGE_KEYS.notificationsEnabled,
     false,
   )
+
+  const [subjects, setSubjects] = useLocalStorage('studiary_subjects', ['자료구조', '운영체제', '컴퓨터네트워크'])
+  const [selectedSubject, setSelectedSubject] = useLocalStorage('studiary_selected_subject', '자료구조')
   const [storedDailyStats, setStoredDailyStats] = useLocalStorage(STORAGE_KEYS.dailyStats, {})
+
+
 
   const settings = useMemo(() => sanitizeSettings(storedSettings), [storedSettings])
   const theme = sanitizeTheme(storedTheme, getSystemTheme())
@@ -219,6 +225,12 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [handleStart, settingsOpen, timer.isRunning, timer.pause, timer.reset, timer.skip])
 
+  const handleAddSubject = (subject) => {
+  setSubjects((current) => [...current, subject])
+  setSelectedSubject(subject)
+  setToast(`${subject} added.`)
+}
+
   const handleSaveSettings = useCallback((nextSettings) => {
     setStoredSettings(sanitizeSettings(nextSettings))
     setToast('Settings saved.')
@@ -291,6 +303,13 @@ export default function App() {
           focusMinutes={today.focusMinutes}
           cycleProgress={timer.cycleProgress}
           nextSession={nextSession}
+        />
+        
+        <SelectSubject
+          subjects={subjects}
+          selectedSubject={selectedSubject}
+          onSelect={setSelectedSubject}
+          onAdd={handleAddSubject}
         />
 
         <TimerCard
