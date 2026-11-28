@@ -14,8 +14,8 @@ export default function SelectSubject({ subjects, selectedSubject, onSelect, onA
     setNewSubject('')
   }
   return (
-    <section>
-      <h3>과목 설정</h3>
+    <section className="session-progress-card">
+      <h3>Select Subject</h3>
       <select value={selectedSubject} onChange={(e) => onSelect(e.target.value)}>
         {subjects.map((subject) => (
           <option key={subject} value={subject}>
