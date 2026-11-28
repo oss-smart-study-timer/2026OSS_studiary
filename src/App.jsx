@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import SelectSubject from './components/SelectSubject'
 import Header from './components/Header'
 import KeyboardHelp from './components/KeyboardHelp'
 import SessionProgress from './components/SessionProgress'
@@ -10,6 +11,9 @@ import { useLocalStorage } from './hooks/useLocalStorage'
 import { useTimer } from './hooks/useTimer'
 import { playCompletionTone, primeCompletionAudio } from './utils/audioUtils'
 import { addStudyCompletion, sanitizeDailyStats } from './utils/statsUtils'
+import StudyRecord from './components/StudyRecord'
+import { useStudyLog } from './hooks/useStudyLog'
+
 import {
   DEFAULT_SETTINGS,
   formatTime,
@@ -38,6 +42,8 @@ function isTypingTarget(target) {
 }
 
 export default function App() {
+  const {studyLog, addRecord} = useStudyLog()
+
   const [storedSettings, setStoredSettings] = useLocalStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
   const [storedTheme, setStoredTheme] = useLocalStorage(STORAGE_KEYS.theme, getInitialTheme)
   const [storedSoundEnabled, setStoredSoundEnabled] = useLocalStorage(STORAGE_KEYS.soundEnabled, true)
@@ -45,7 +51,12 @@ export default function App() {
     STORAGE_KEYS.notificationsEnabled,
     false,
   )
+
+  const [subjects, setSubjects] = useLocalStorage('studiary_subjects', ['자료구조', '운영체제', '컴퓨터네트워크'])
+  const [selectedSubject, setSelectedSubject] = useLocalStorage('studiary_selected_subject', '자료구조')
   const [storedDailyStats, setStoredDailyStats] = useLocalStorage(STORAGE_KEYS.dailyStats, {})
+
+
 
   const settings = useMemo(() => sanitizeSettings(storedSettings), [storedSettings])
   const theme = sanitizeTheme(storedTheme, getSystemTheme())
@@ -70,8 +81,9 @@ export default function App() {
       : getDateKey(completedAt)
 
     setStoredDailyStats((current) => addStudyCompletion(current, completionDate, minutes))
+    addRecord(completionDate, selectedSubject, minutes)
     setDateKey(getDateKey())
-  }, [setStoredDailyStats])
+  }, [setStoredDailyStats, addRecord, selectedSubject])
 
   const playCompletionSound = useCallback(() => {
     if (!soundEnabled) return
@@ -219,6 +231,12 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [handleStart, settingsOpen, timer.isRunning, timer.pause, timer.reset, timer.skip])
 
+  const handleAddSubject = (subject) => {
+  setSubjects((current) => [...current, subject])
+  setSelectedSubject(subject)
+  setToast(`${subject} added.`)
+}
+
   const handleSaveSettings = useCallback((nextSettings) => {
     setStoredSettings(sanitizeSettings(nextSettings))
     setToast('Settings saved.')
@@ -292,6 +310,13 @@ export default function App() {
           cycleProgress={timer.cycleProgress}
           nextSession={nextSession}
         />
+        
+        <SelectSubject
+          subjects={subjects}
+          selectedSubject={selectedSubject}
+          onSelect={setSelectedSubject}
+          onAdd={handleAddSubject}
+        />
 
         <TimerCard
           mode={timer.mode}
@@ -314,6 +339,7 @@ export default function App() {
           </section>
           <KeyboardHelp />
         </div>
+        <StudyRecord records={studyLog} />
       </main>
 
       <footer>
