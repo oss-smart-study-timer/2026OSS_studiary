@@ -1,3 +1,51 @@
+# Studiary (스터디어리)
+
+- Vercel 배포 링크: https://oss-studiary.vercel.app/
+- 팀원: 이시현(22201044), 길민성(22300060)
+
+## 프로젝트 소개
+기존 포모도로 타이머에 과목별 공부 시간 기록 기능을 추가한 웹 프로젝트입니다.
+평소 공부를 계획적으로 하거나 한 과목에 집중하기 어려웠던 경험에서 출발했고, 별도의 백엔드 서버나 DB 없이 브라우저의 LocalStorage를 활용해 기능을 확장했습니다.
+
+## 원본 오픈소스 출처
+- 원본 저장소: https://github.com/mrinamoto/smart-study-timer
+- 기존 기능: 포모도로 타이머(공부 25분 / 휴식 5분, 4사이클마다 긴 휴식), 오늘 완료한 세션 수 및 총 집중 시간 표시, 다크 모드, 키보드 단축키
+
+## 실행 방법
+
+```bash
+git clone [https://github.com/oss-smart-study-timer/2026OSS_studiary.git](https://github.com/oss-smart-study-timer/2026OSS_studiary.git)
+cd 2026OSS_studiary
+npm install
+npm run dev
+```
+## 주요 변경 사항
+
+1. 과목 선택 및 추가 기능 
+
+- 타이머를 시작하기 전에 공부할 과목을 선택할 수 있도록 드롭다운을 추가했습니다.
+
+- 새 과목 이름을 입력해 목록에 추가할 수 있고 빈 문자열이나 이미 존재하는 중복 과목은 추가되지 않도록 처리했습니다.
+
+- 과목 목록과 현재 선택된 과목은 useLocalStorage를 사용해 새로고침 후에도 유지됩니다.
+
+2. 과목별 공부 시간 자동 기록
+
+- 기존에는 세션이 끝나면 전체 세션 수와 분만 올라갔지만 이제는 선택된 과목을 기준으로 날짜, 과목, 공부 시간이 자동 기록됩니다.
+
+- 기록된 내용은 LocalStorage에 저장되며 화면 하단 Study records에서 확인할 수 있습니다.
+
+3. 추가 및 수정된 파일
+
+- useStudyLog.js: StudyLog 관리 및 addRecord 훅 구현
+
+- SelectSubject.jsx: 과목 선택 및 새 과목 추가 UI 컴포넌트 구현
+
+- StudyRecord.jsx: 저장된 공부 기록 목록 렌더링 컴포넌트 구현
+
+- App.jsx: recordStudyCompletion에 선택된 과목으로 공부 시간이 함께 기록되도록 수정
+
+
 # Smart Study Timer
 
 A polished, frontend-only Pomodoro productivity dashboard built with React and Vite. Smart Study Timer helps students run focused study sessions, take intentional breaks, track daily progress, and keep preferences across refreshes without accounts, a backend, or an external database.
