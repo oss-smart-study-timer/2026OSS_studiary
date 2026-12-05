@@ -13,6 +13,7 @@ import { playCompletionTone, primeCompletionAudio } from './utils/audioUtils'
 import { addStudyCompletion, sanitizeDailyStats } from './utils/statsUtils'
 import StudyRecord from './components/StudyRecord'
 import { useStudyLog } from './hooks/useStudyLog'
+import DailyVerse from './components/DailyVerse'
 
 import {
   DEFAULT_SETTINGS,
@@ -332,11 +333,7 @@ export default function App() {
 
         <div className="side-stack">
           <SessionProgress cycleProgress={timer.cycleProgress} />
-          <section className="focus-note-card">
-            <span className="kicker">FOCUS NOTE</span>
-            <blockquote>“One session. One task. No noise.”</blockquote>
-            <p>Keep this session deliberately small. Your only job is to protect the current block of focused time.</p>
-          </section>
+          <DailyVerse />
           <KeyboardHelp />
         </div>
         <StudyRecord records={studyLog} />
