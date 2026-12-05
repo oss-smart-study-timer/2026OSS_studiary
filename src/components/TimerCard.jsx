@@ -13,6 +13,7 @@ export default function TimerCard({
   onPause,
   onReset,
   onSkip,
+  onStop,
 }) {
   const progress = totalSeconds > 0 ? remainingSeconds / totalSeconds : 0
   const canResume = !isRunning && remainingSeconds > 0 && remainingSeconds < totalSeconds
@@ -35,6 +36,7 @@ export default function TimerCard({
         onPause={onPause}
         onReset={onReset}
         onSkip={onSkip}
+        onStop={onStop}
       />
     </section>
   )

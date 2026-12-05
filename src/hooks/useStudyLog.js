@@ -14,11 +14,16 @@ export function useStudyLog() {
         date: date,
         subject: subject,
         minutes: minutes,
+        seconds: Math.round(minutes * 60),
       };
       setStudyLog((current) => [...current, newRecord]);
     },
     [setStudyLog],
   );
-
-  return { studyLog, addRecord };
+  const deleteRecord = (id) => {
+    setStudyLog((current) =>
+      current.filter((record) => record.id !== id)
+    );
+  };
+  return { studyLog, addRecord, deleteRecord };
 }

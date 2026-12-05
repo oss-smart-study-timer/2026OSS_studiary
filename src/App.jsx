@@ -43,7 +43,7 @@ function isTypingTarget(target) {
 }
 
 export default function App() {
-  const {studyLog, addRecord} = useStudyLog()
+  const {studyLog, addRecord, deleteRecord} = useStudyLog()
 
   const [storedSettings, setStoredSettings] = useLocalStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
   const [storedTheme, setStoredTheme] = useLocalStorage(STORAGE_KEYS.theme, getInitialTheme)
@@ -329,6 +329,7 @@ export default function App() {
           onPause={timer.pause}
           onReset={timer.reset}
           onSkip={timer.skip}
+          onStop={timer.stop}
         />
 
         <div className="side-stack">
@@ -336,7 +337,7 @@ export default function App() {
           <DailyVerse />
           <KeyboardHelp />
         </div>
-        <StudyRecord records={studyLog} />
+        <StudyRecord records={studyLog} onDelete={deleteRecord} />
       </main>
 
       <footer>
