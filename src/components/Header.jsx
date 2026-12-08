@@ -4,11 +4,11 @@ import ThemeToggle from './ThemeToggle'
 export default function Header({ theme, onToggleTheme, onOpenSettings }) {
   return (
     <header className="topbar">
-      <a className="brand" href="#main" aria-label="Smart Study Timer home">
+      <a className="brand" href="#main" aria-label="스터디어리 홈">
         <span className="brand-mark" aria-hidden="true"><BrainCircuit size={21} /></span>
         <span>
-          <strong>Smart Study Timer</strong>
-          <small>Focus with intention</small>
+          <strong>Studiary</strong>
+          <small>Smart Study Timer</small>
         </span>
       </a>
 
