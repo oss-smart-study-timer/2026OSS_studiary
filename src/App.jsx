@@ -308,8 +308,8 @@ export default function App() {
         <StatsPanel
           sessions={today.sessions}
           focusMinutes={today.focusMinutes}
-          cycleProgress={timer.cycleProgress}
           nextSession={nextSession}
+          subjects={subjects}
         />
         
         <SelectSubject

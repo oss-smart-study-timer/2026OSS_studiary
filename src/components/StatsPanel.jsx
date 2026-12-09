@@ -1,10 +1,10 @@
-import { Clock3, Flame, TimerReset } from 'lucide-react'
+import { Clock3, Flame } from 'lucide-react'
+import Dday from './Dday'
 
-export default function StatsPanel({ sessions, focusMinutes, cycleProgress, nextSession }) {
+export default function StatsPanel({ sessions, focusMinutes, nextSession, subjects }) {
   const stats = [
     { label: "Today's Sessions", value: sessions, icon: Flame },
     { label: 'Focus Minutes', value: `${focusMinutes} min`, icon: Clock3 },
-    { label: 'Long Break Progress', value: `${cycleProgress} / 4`, icon: TimerReset },
   ]
 
   return (
@@ -25,6 +25,7 @@ export default function StatsPanel({ sessions, focusMinutes, cycleProgress, next
             <strong>{value}</strong>
           </article>
         ))}
+        <Dday subjects={subjects} />
       </div>
     </aside>
   )
