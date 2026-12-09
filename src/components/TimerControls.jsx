@@ -1,6 +1,6 @@
-import { Pause, Play, RotateCcw, SkipForward } from 'lucide-react'
+import { Pause, Play, RotateCcw, SkipForward, Square } from 'lucide-react'
 
-export default function TimerControls({ isRunning, canResume, onStart, onPause, onReset, onSkip }) {
+export default function TimerControls({ isRunning, canResume, onStart, onPause, onReset, onSkip, onStop }) {
   return (
     <div className="timer-controls">
       <button
@@ -33,6 +33,17 @@ export default function TimerControls({ isRunning, canResume, onStart, onPause, 
       >
         <SkipForward size={19} aria-hidden="true" />
         <span>Skip</span>
+      </button>
+
+      <button
+        type="button"
+        className="secondary-control"
+        onClick={onStop}
+        aria-label="Stop session early"
+        title="Stop"
+      >
+        <Square size={17} aria-hidden="true" />
+        <span>Stop</span>
       </button>
     </div>
   )

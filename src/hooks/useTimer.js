@@ -237,6 +237,18 @@ export function useTimer({ settings, onStudyComplete, onSessionComplete }) {
     }))
   }, [settings])
 
+  const stop = () => {
+  const total = timer.sessionDurationMinutes * 60
+  const remaining = getRemainingFromTarget(timer)
+  const seconds = total - remaining
+  if (timer.mode === 'study') {
+    if (seconds > 0) {
+      onStudyComplete(seconds / 60)
+    }
+  }
+  reset()
+}
+
   const skip = useCallback(() => {
     completionLockRef.current = false
 
@@ -279,5 +291,6 @@ export function useTimer({ settings, onStudyComplete, onSessionComplete }) {
     reset,
     skip,
     switchMode,
+    stop,
   }
 }

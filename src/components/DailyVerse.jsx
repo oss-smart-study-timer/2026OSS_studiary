@@ -74,7 +74,7 @@ export default function DailyVerse() {
   return (
     <section className="focus-note-card">
       <span className="kicker">TODAY'S VERSE</span>
-      <h5>{text}</h5>
+      <h3>{text}</h3>
       <p>{reference}</p>
     </section>
   );

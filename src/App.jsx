@@ -43,7 +43,7 @@ function isTypingTarget(target) {
 }
 
 export default function App() {
-  const {studyLog, addRecord} = useStudyLog()
+  const {studyLog, addRecord, deleteRecord} = useStudyLog()
 
   const [storedSettings, setStoredSettings] = useLocalStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
   const [storedTheme, setStoredTheme] = useLocalStorage(STORAGE_KEYS.theme, getInitialTheme)
@@ -152,11 +152,11 @@ export default function App() {
 
   useEffect(() => {
     document.title = timer.isRunning
-      ? `${formatTime(timer.remainingSeconds)} • ${MODES[timer.mode].label} | Smart Study Timer`
-      : 'Smart Study Timer'
+      ? `${formatTime(timer.remainingSeconds)} • ${MODES[timer.mode].label} | Studiary`
+      : 'Studiary'
 
     return () => {
-      document.title = 'Smart Study Timer'
+      document.title = 'Studiary'
     }
   }, [timer.isRunning, timer.mode, timer.remainingSeconds])
 
@@ -235,7 +235,7 @@ export default function App() {
   const handleAddSubject = (subject) => {
   setSubjects((current) => [...current, subject])
   setSelectedSubject(subject)
-  setToast(`${subject} added.`)
+  setToast(`'${subject}' added.`)
 }
 
   const handleSaveSettings = useCallback((nextSettings) => {
@@ -302,14 +302,14 @@ export default function App() {
         <section className="hero-copy">
           <span className="kicker">STUDY SMARTER, NOT LONGER</span>
           <h1>Turn focused minutes into meaningful progress.</h1>
-          <p>A calm Pomodoro workspace built to help you protect your attention, recover intentionally, and keep momentum visible.</p>
+          <p>포모도로 타이머로 집중하고, 과목별 공부 기록과 오늘의 말씀으로 한 학기를 꾸준히 이어가는 공부 공간이에요.</p>
         </section>
 
         <StatsPanel
           sessions={today.sessions}
           focusMinutes={today.focusMinutes}
-          cycleProgress={timer.cycleProgress}
           nextSession={nextSession}
+          subjects={subjects}
         />
         
         <SelectSubject
@@ -329,6 +329,7 @@ export default function App() {
           onPause={timer.pause}
           onReset={timer.reset}
           onSkip={timer.skip}
+          onStop={timer.stop}
         />
 
         <div className="side-stack">
@@ -336,11 +337,11 @@ export default function App() {
           <DailyVerse />
           <KeyboardHelp />
         </div>
-        <StudyRecord records={studyLog} />
+        <StudyRecord records={studyLog} onDelete={deleteRecord} />
       </main>
 
       <footer>
-        <span>Smart Study Timer</span>
+        <span>스터디어리 · 한동대학교 OSS 팀 프로젝트</span>
         <span>Local-first · No account · No tracking</span>
       </footer>
 
