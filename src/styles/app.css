@@ -1068,3 +1068,76 @@ footer {
     max-width: calc(100vw - 20px);
   }
 }
+
+.dday-card {
+  position: relative;
+  min-width: 0;
+}
+.dday-time {
+  font-size: 16px !important;
+  cursor: pointer;
+  word-break: keep-all;
+}
+.dday-settings {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 260px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--surface, #181f2b);
+  color: var(--text, #ffffff);
+  border: 1px solid #808080;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dday-settings select,
+.dday-settings input,
+.dday-settings button {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+.dday-card {
+  padding-bottom: 30px;
+}
+.dday-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dday-controls button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 17px;
+  padding: 2px 5px;
+}
+.dday-controls small {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.dday-controls button:hover {
+  opacity: 0.6;
+}
+.dday-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.dday-date input {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.dday-date span {
+  font-size: 18px;
+  font-weight: bold;
+}
